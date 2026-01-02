@@ -1,0 +1,23 @@
+{
+  "name": "digital-twin-earth-3d",
+  "version": "1.0.0",
+  "description": "数字孪生地球3D可视化工程项目",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server . -p 8087 -o",
+    "dev": "npx http-server . -p 8087 -o"
+  },
+  "keywords": [
+    "3d",
+    "earth",
+    "threejs",
+    "digital-twin",
+    "visualization"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
+

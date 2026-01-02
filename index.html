@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数字孪生地球 - 3D可视化</title>
+    <link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body>
+    <div id="container">
+        <div id="canvas-container"></div>
+        
+        <!-- 简单工具栏 -->
+        <div id="map-toolbar">
+            <div class="toolbar-group">
+                <button id="toggle-tile-mode" class="tool-btn" title="切换瓦片模式">🖼️</button>
+                <button id="toggle-2d3d" class="tool-btn" title="2D/3D切换">3D</button>
+            </div>
+        </div>
+
+        <!-- 控制面板 -->
+        <div id="control-panel">
+            <h2>数字孪生地球</h2>
+            <div class="control-group">
+                <button id="reset-view">重置视角</button>
+                <button id="focus-tiananmen">定位天安门</button>
+            </div>
+            <div class="control-group">
+                <label>
+                    <input type="checkbox" id="show-markers" checked> 显示标记点
+                </label>
+                <label>
+                    <input type="checkbox" id="show-clouds" checked> 显示云层
+                </label>
+                <label>
+                    <input type="checkbox" id="show-buildings" checked> 显示建筑物
+                </label>
+            </div>
+        </div>
+
+        <!-- 加载提示 -->
+        <div id="loading">加载中...</div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script>
+        // 确保OrbitControls正确加载
+        window.addEventListener('load', () => {
+            console.log('[Script] 检查OrbitControls加载状态...');
+            console.log('[Script] THREE:', typeof THREE);
+            console.log('[Script] THREE.OrbitControls:', typeof THREE.OrbitControls);
+            console.log('[Script] window.OrbitControls:', typeof window.OrbitControls);
+            
+            if (typeof THREE !== 'undefined' && (typeof THREE.OrbitControls !== 'undefined' || typeof window.OrbitControls !== 'undefined')) {
+                console.log('[Script] ✓ OrbitControls加载成功');
+            } else {
+                console.error('[Script] ✗ OrbitControls未加载！');
+                console.error('[Script] 尝试使用备用CDN...');
+                // 备用CDN
+                const script = document.createElement('script');
+                script.src = 'https://threejs.org/examples/js/controls/OrbitControls.js';
+                script.onload = () => {
+                    console.log('[Script] ✓ 备用CDN加载成功');
+                };
+                script.onerror = () => {
+                    console.error('[Script] ✗ 备用CDN也加载失败');
+                };
+                document.head.appendChild(script);
+            }
+        });
+    </script>
+    <script src="src/js/tile-loader.js"></script>
+    <script src="src/js/app.js"></script>
+</body>
+</html>
+
